@@ -1,9 +1,46 @@
+# Build outputs and release packages
 build/
+release/
+dist/
+notes.md
+*.img
+*.img.xz
+*.bin
+*.elf
+*.dtb
+*.tar.xz
+*.zip
+
+# ESP-IDF loader build and configuration state
+bootloader/build/
+bootloader/managed_components/
 bootloader/sdkconfig
-*.pyc
-__pycache__/
-.DS_Store
-logs/*.log
-logs/*.json
+bootloader/sdkconfig.old
+bootloader/dependencies.lock
+
+# Local overlay and runtime logs (keep directory placeholders)
 local-overlay/*
 !local-overlay/.empty
+logs/*
+!logs/.empty
+
+# Python, compiler, editor, and OS temporary files
+*.py[cod]
+__pycache__/
+.venv/
+venv/
+*.o
+*.a
+*.tmp
+*.orig
+*.rej
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+cmake-build-*/
