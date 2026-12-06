@@ -1,0 +1,24 @@
+
+Linux on the Guition JC8048F550 (ESP32-S31-WROOM-1): RV32 at 320 MHz, 16 MiB PSRAM.
+
+Display   800x480 RGB565 panel on /dev/fb0 (tty1); backlight on GPIO17:
+          echo 0 > /sys/class/backlight/backlight/brightness   # off (1 = on)
+Touch     GT911 on i2c-0 (0x5d): evtest /dev/input/event0
+          /usr/share/examples/touch.sh
+RTC       RX8025 on i2c-0 (0x32) (/dev/rtc0): hwclock -r; hwclock -w
+Wi-Fi     wpa_passphrase "<ssid>" "<passphrase>" >> /etc/wpa_supplicant.conf
+          /etc/init.d/S40wifi restart (/mnt/sd/wpa_supplicant.conf wins)
+          iw dev wlan0 link; /usr/share/examples/wifi-scan.sh
+Bluetooth bluetoothctl, then: scan le, scan bredr, devices
+          Home Assistant: /usr/share/examples/ha-bluetooth.sh HA_ADDRESS
+Thread    thread-start, then ot-ctl state; thread-start stop ends it
+          Home Assistant: /usr/share/examples/ha-thread.sh HA_ADDRESS
+VPN       WireGuard: /usr/share/examples/wg-setup.sh, /etc/default/wireguard
+MQTT      mosquitto_pub, mosquitto_sub; /etc/default/mqtt, mqtt-report.sh
+System    htop, free, df -h, ncdu, dmesg, tmux (Alt-F2 for kernel log)
+Network   ssh, scp, curl, links, iperf3, tcpdump
+Files     nnn, tree; /mnt/sd (FAT32 on SD), /mnt/usb (USB2 host)
+Code      micropython, lua, vim, nano, sqlite3, bc, gdbserver, strace
+GPIO      pinctrl, gpioinfo, gpioget, gpioset, gpiomon (H1: 8-15,18-19; BOOT: 61)
+          /usr/share/examples/gpio-watch.sh PIN, button.sh 61 COMMAND
+Examples  ls /usr/share/examples

@@ -57,6 +57,12 @@ korvo1)
 with balenaEtcher, or with dd on Linux or macOS:
 
   xz -dc $name-$disk.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync" ;;
+jc8048f550)
+	title="the Guition JC8048F550C_I_W_Y (ESP32-S31-WROOM-1)"
+	usage="Write the card image to a microSD card (it erases the card), for example
+with balenaEtcher, or with dd on Linux or macOS:
+
+  xz -dc $name-$disk.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync" ;;
 coreboard1)
 	title="the ESP32-S31-Function-CoreBoard-1"
 	disk=usb

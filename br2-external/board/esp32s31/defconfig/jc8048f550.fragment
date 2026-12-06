@@ -1,0 +1,12 @@
+# Guition JC8048F550C_I_W_Y (ESP32-S31-WROOM-1, 16 MB flash, 16 MB PSRAM):
+# root on the microSD card (diskroot.fragment), RGB LCD, GT911 touch, and RTC.
+BR2_ROOTFS_OVERLAY="$(BR2_EXTERNAL_ESP32S31_PATH)/board/esp32s31/rootfs-overlay $(BR2_EXTERNAL_ESP32S31_PATH)/board/esp32s31/rootfs-overlay-diskroot $(BR2_EXTERNAL_ESP32S31_PATH)/board/esp32s31/rootfs-overlay-usb $(BR2_EXTERNAL_ESP32S31_PATH)/board/esp32s31/rootfs-overlay-jc8048f550 $(BR2_EXTERNAL_ESP32S31_PATH)/../local-overlay"
+BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(BR2_EXTERNAL_ESP32S31_PATH)/board/esp32s31/linux-jc8048f550.fragment"
+# A login on the panel.
+BR2_ROOTFS_POST_SCRIPT_ARGS="tty1"
+# The mouse on the panel console.
+BR2_PACKAGE_GPM=y
+# A desktop for the panel and a USB keyboard (tmux + irssi + links).
+BR2_PACKAGE_IRSSI=y
+# evtest for the touch controller. BusyBox has i2cdetect, i2cget, hwclock.
+BR2_PACKAGE_EVTEST=y

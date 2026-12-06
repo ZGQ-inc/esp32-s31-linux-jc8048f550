@@ -1,10 +1,22 @@
 menu "ESP32-S31 Linux loader"
 
 config S31_LINUX_DISPLAY
-    bool "Start the 800x480 RGB panel of the ESP32-S31-Korvo-1"
+    bool "Start the 800x480 RGB panel"
     default n
     help
         The loader starts the panel and keeps its frame buffer at
-        0x50F40000 for Linux.  sdkconfig.defaults.korvo1 sets it.
+        0x50F40000 for Linux.
+
+choice S31_LINUX_DISPLAY_BOARD
+    prompt "Display board"
+    depends on S31_LINUX_DISPLAY
+    default S31_LINUX_DISPLAY_KORVO1
+
+    config S31_LINUX_DISPLAY_KORVO1
+        bool "ESP32-S31-Korvo-1"
+
+    config S31_LINUX_DISPLAY_JC8048F550
+        bool "Guition JC8048F550"
+endchoice
 
 endmenu

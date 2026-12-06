@@ -1,0 +1,7 @@
+# Guition JC8048F550C_I_W_Y (ESP32-S31-WROOM-1, 16 MB flash, 16 MB PSRAM).
+# The Makefile adds this file to sdkconfig.defaults for BOARD=jc8048f550.
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions-jc8048f550.csv"
+# LCD does not use GPIO33/34, so USB Serial/JTAG (USB3) stays enabled.
+CONFIG_S31_LINUX_DISPLAY=y
+CONFIG_S31_LINUX_DISPLAY_JC8048F550=y
+CONFIG_SPIRAM_SPEED_200M=y

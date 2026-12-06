@@ -19,7 +19,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 status=0
 
-for board in korvo1 esp32s31 coreboard1; do
+for board in korvo1 esp32s31 coreboard1 jc8048f550; do
 	case $board in
 	esp32s31) fragments="common flashroot $board" ;;
 	*) fragments="common diskroot $board" ;;

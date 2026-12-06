@@ -1,9 +1,9 @@
 SHELL := /bin/bash
 
-# The board: esp32s31 (the module alone), coreboard1 or korvo1.  See help.
+# The board: esp32s31 (the module alone), coreboard1, korvo1 or jc8048f550.  See help.
 BOARD ?= esp32s31
-ifeq ($(filter $(BOARD),esp32s31 coreboard1 korvo1),)
-$(error BOARD must be esp32s31, coreboard1 or korvo1, not "$(BOARD)")
+ifeq ($(filter $(BOARD),esp32s31 coreboard1 korvo1 jc8048f550),)
+$(error BOARD must be esp32s31, coreboard1, korvo1 or jc8048f550, not "$(BOARD)")
 endif
 
 # The version of the images: the tag of a release, else the commit.  CI sets
@@ -47,10 +47,12 @@ OPENSBI_PATCHES := $(sort $(wildcard opensbi/patches/*.patch))
 # The loader config of the board: the common defaults, then the board.
 SDKCONFIG_DEFAULTS := sdkconfig.defaults;sdkconfig.defaults.$(BOARD)
 # The LCD DMA bypasses the cache: an uncached frame buffer when the LCD is on.
-FB_UNCACHED := $(shell grep -q '^CONFIG_ESP_CONSOLE_SECONDARY_NONE=y' \
+FB_UNCACHED := $(shell grep -q '^CONFIG_S31_LINUX_DISPLAY=y' \
 	bootloader/sdkconfig.defaults.$(BOARD) && echo 1 || echo 0)
-# The LCD uses the USB Serial/JTAG pins: the USB console only without the LCD.
-USB_CONSOLE := $(if $(filter 1,$(FB_UNCACHED)),0,1)
+# Keep the USB Serial/JTAG console unless the board disables it (Korvo-1
+# shares GPIO33/34 with the LCD).
+USB_CONSOLE := $(shell grep -q '^CONFIG_ESP_CONSOLE_SECONDARY_NONE=y' \
+	bootloader/sdkconfig.defaults.$(BOARD) && echo 0 || echo 1)
 
 # Buildroot runs in a container.  Its output is in a volume: virtiofs is slow.
 BR_DIR := external/buildroot
@@ -164,9 +166,9 @@ help:
 		'SERIAL_PORT cannot.  BAUD and BOOT_TIMEOUT set the monitor.' \
 		'' \
 		'BOARD selects the board, for each target: esp32s31 (the default),' \
-		'coreboard1 or korvo1.  The output of a board goes to build/BOARD.' \
-		'On esp32s31 the rootfs is in the flash.  On korvo1 it is on the SD' \
-		'card, on coreboard1 on a USB stick.'
+		'coreboard1, korvo1 or jc8048f550.  The output of a board goes to build/BOARD.' \
+		'On esp32s31 the rootfs is in the flash.  On korvo1 and jc8048f550 it is' \
+		'on the SD card, on coreboard1 on a USB stick.'
 
 version:
 	@echo $(ESP32S31_VERSION)

@@ -1,0 +1,21 @@
+# Guition JC8048F550C_I_W_Y: override the Korvo-1 base linux.config.
+# Buildroot merges this fragment into linux.config for jc8048f550_defconfig.
+CONFIG_BUILTIN_DTB_NAME="espressif/esp32s31_jc8048f550"
+
+# Panel backlight on GPIO17 (MP3202 EN, active high, default on).
+CONFIG_BACKLIGHT_CLASS_DEVICE=y
+CONFIG_BACKLIGHT_GPIO=y
+
+# Epson RX8025 RTC on I2C0 (0x32) with CR1220 battery backup.
+CONFIG_RTC_CLASS=y
+CONFIG_RTC_HCTOSYS=y
+CONFIG_RTC_HCTOSYS_DEVICE="rtc0"
+CONFIG_RTC_SYSTOHC=y
+CONFIG_RTC_SYSTOHC_DEVICE="rtc0"
+CONFIG_RTC_INTF_SYSFS=y
+CONFIG_RTC_INTF_PROC=y
+CONFIG_RTC_INTF_DEV=y
+CONFIG_RTC_DRV_RX8025=y
+
+# No WS2812 RGB LED on the JC8048F550.
+# CONFIG_NEW_LEDS is not set
